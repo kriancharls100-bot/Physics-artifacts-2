@@ -41,6 +41,11 @@ jobs:
           fi
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
 
+      - name: Apply Minecraft 1.21.1 import fix
+        shell: bash
+        run: |
+          sed -i 's/net.minecraft.world.level.block.PistonBaseBlock/net.minecraft.world.level.block.piston.PistonBaseBlock/' "$PROJECT_DIR/src/main/java/dev/physicsartifacts/core/BodyOps.java"
+
       - name: Build mod JAR
         run: gradle -p "$PROJECT_DIR" build --no-daemon
 
