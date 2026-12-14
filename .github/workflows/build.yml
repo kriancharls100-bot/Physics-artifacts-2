@@ -1,4 +1,5 @@
 name: Build Physics Artifacts NeoForge Mod
+# Triggered build configuration
 
 on:
   push:
